@@ -41,12 +41,12 @@ Minden alkatrész elérhető kész **STL** (`stl/`) és **3MF** (`3mf/`) formát
 | `test_fit` | 1 db (ajánlott elsőre!) | ~15–20 perces tolerancia-próba (fecskefarok + vízszintes menet + rövid csavar + védőtalp) |
 | `clamp_left` | 1 db | Bal szélső szorítóbilincs (oldalára fektetve -> max. PLA szilárdság) |
 | `clamp_right` | 1 db | Jobb szélső szorítóbilincs (oldalára fektetve -> max. PLA szilárdság) |
-| `center_hook` | 1 db | 10 mm-es középső támasztófül kétoldali fecskefarokkal |
-| `clamp_screw` | **2 db** | 3D nyomtatott recézett szorítócsavar |
-| `clamp_pad` | **2 db** | Csavar tetejére pattintható, elforduló védőtalp |
-| `bay_tv`, `bay_box`, `bay_sound`, `bay_atv` | 1–1 db | A 4 távirányító-rekesz |
+| `center_hook` | 1 db | 12 mm-es középső támasztófül kétoldali függőleges fecskefarokkal |
+| `clamp_screw` | **2 db** | 3D nyomtatott recézett szorítócsavar (48°-os önfenntartó menet) |
+| `clamp_pad` | **2 db** | Csavar tetejére pattintható, teljesen sík aljú elforduló védőtalp |
+| `bay_tv`, `bay_box`, `bay_sound`, `bay_atv` | 1–1 db | A 4 távirányító-rekesz (dupla függőleges fecskefarok -> 0 lebegő rész!) |
 | **`plate_clamps`** | 1 tálca | Összes rögzítőelem egyben (250×250 mm tárgyasztalra: 2 bilincs + középső fül + 2 csavar + 2 talp) |
-| **`plate_bays`** | 1 tálca | Mind a 4 rekesz egyben (250×250 mm tárgyasztalra, ~236 × 166 mm) |
+| **`plate_bays`** | 1 tálca | Mind a 4 rekesz egyben (250×250 mm tárgyasztalra, ~235 × 166 mm) |
 
 ![1. nyomtatótálca — Bilincsek és csavarok](previews/plate_clamps.png)
 ![2. nyomtatótálca — 4 rekesz](previews/plate_bays.png)
@@ -56,7 +56,7 @@ Minden alkatrész elérhető kész **STL** (`stl/`) és **3MF** (`3mf/`) formát
 ## Ajánlott nyomtatási beállítások (PLA / PLA+, 0,4 mm fúvóka)
 
 1. **Kezdd a `test_fit` próbanyomtatással!**
-   - Ellenőrizd, hogy az apa fecskefarok kézzel, határozottan becsúszik-e az anya horonyba, és a rövid csavar simán betekerhető-e a vízszintes menetbe.
+   - Ellenőrizd, hogy az apa függőleges fecskefarok kézzel, határozottan becsúszik-e az anya horonyba, és a rövid csavar simán betekerhető-e a vízszintes menetbe.
    - Ha túl szoros vagy túl laza a nyomtatódon, állítsd a `dovetail_clear` (alap: `0.22 mm`) vagy `thread_clear` (alap: `0.35 mm`) értéket a `remote_holder.scad` tetején.
 2. **Szeletelő beállítások:**
    - **Anyag:** PLA / PLA+
@@ -64,14 +64,17 @@ Minden alkatrész elérhető kész **STL** (`stl/`) és **3MF** (`3mf/`) formát
    - **Rétegmagasság:** **0,20 mm** (a csavaroknál és bilincseknél opcionálisan 0,16 mm még simább menetet ad)
    - **Falvastagság (Perimeters / Walls):** **4 fal** (különösen fontos a `clamp_left`, `clamp_right`, `center_hook` és `clamp_screw` daraboknál a maximális szilárdsághoz!)
    - **Kitöltés (Infill):** 20–25% Gyroid vagy Cubic (rekeszeknél 15% is bőven elég)
-   - **Támasz (Supports):** **KIKAPCSOLVA (OFF)** — minden alkatrész 100% támaszmentes orientációban van exportálva.
+   - **Támasz (Supports):** **KIKAPCSOLVA (OFF)** — minden alkatrész 100% támaszmentes, lebegő részek nélküli orientációban van exportálva.
    - **Brim:** nem szükséges (tiszta tárgyasztalon), legfeljebb a 2 db `clamp_screw` alá 3 mm-es külső brim ajánlott, ha gyenge a tapadás.
 
 ---
 
 ## Összeszerelés
 
-1. **Távirányító-rekeszek összecsúsztatása:** Hátulról előrefelé csúsztasd össze a modulokat a választott sorrendben (ajánlott: `clamp_left` → `TV` → `BOX` → `center_hook` → `SOUND` → `ATV` → `clamp_right`), amíg minden modul elülső éle ütközésig, egy síkba kerül.
+1. **Távirányító-rekeszek összecsúsztatása (függőleges fecskefarkakkal):**
+   - Csúsztasd fel alulról felfelé a **`TV`** rekeszt a bal bilincs (`clamp_left`) két függőleges fecskefarkára ütközésig, majd ugyanígy a **`BOX`** rekeszt a `TV`-re.
+   - Csúsztasd alulról felfelé a középső támasztófület (`center_hook`) a `BOX` jobb oldalára, majd a **`SOUND`** és **`ATV`** rekeszeket ugyanígy tovább, végül zárd le alulról a jobb bilincsel (`clamp_right`).
+   - A rekeszek tetszőleges sorrendben variálhatók; a polc aljához érve a rendszer minden irányban (fel/le/előre/hátra/oldalra) stabilan rögzül.
 2. **Szorítócsavarok és védőtalpak:** Tekerd be a 2 db `clamp_screw` csavart alulról a két szélső bilincsbe, majd **felülről pattintsd rá** a 2 db `clamp_pad` védőtalpat a csavarok gömbcsapjára (határozott kattanással a helyére ugrik, miközben szabadon elfordul).
 3. **Karcvédelem (opcionális):** A felső 4 mm-es csipeszszárak aljára és a védőtalpak tetejére ragaszthatsz 1 mm-es vékony szilikon- vagy filccsíkot.
 4. **Felszerelés a polcra:** Csúsztasd fel az összeállított tartót a 30 mm-es polc elülső élére ütközésig, majd húzd meg alulról a két szorítócsavart kézzel (vagy pénzérmével) stabilra — ne tépd túl, PLA-nál a kézzel meghúzott stabil szorítás bőven elegendő!

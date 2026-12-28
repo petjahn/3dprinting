@@ -64,13 +64,13 @@
       "label": "Középső támasztófül",
       "category": "hardware",
       "qty": "1×",
-      "note": "10 mm vékony köztes C-kampó kétoldali fecskefarokkal"
+      "note": "12 mm vékony köztes C-kampó kétoldali függőleges fecskefarokkal"
     },
     "clamp_screw": {
-      "label": "Szorítócsavar (45° menet)",
+      "label": "Szorítócsavar (48° menet)",
       "category": "hardware",
       "qty": "2×",
-      "note": "Recézett lapos fej pénzérme horonnyal, 27–33 mm polchoz"
+      "note": "Recézett lapos fej 45°-os pénzérme horonnyal, 27–33 mm polchoz"
     },
     "clamp_pad": {
       "label": "Elforduló védőtalp",

@@ -1,7 +1,7 @@
 {
   "repo": "petjahn/3dprinting",
   "repoUrl": "https://github.com/petjahn/3dprinting",
-  "generatedAt": "2026-12-28T16:51:10Z",
+  "generatedAt": "2026-12-28T21:36:09Z",
   "projects": [
     {
       "id": "under-shelf-remote-holder",
@@ -52,17 +52,17 @@
           "qty": "1× (ajánlott elsőre)",
           "note": "Fecskefarok + vízszintes menet + rövid csavar + védőtalp (~15-20 perc)",
           "stl": "under-shelf-remote-holder/stl/test_fit.stl",
-          "stlBytes": 1388957,
+          "stlBytes": 1267844,
           "threemf": "under-shelf-remote-holder/3mf/test_fit.3mf",
-          "threemfBytes": 108468,
-          "triangles": 7672,
+          "threemfBytes": 99097,
+          "triangles": 6988,
           "size": [
-            99.0,
-            26.0,
+            101.0,
+            39.0,
             28.0
           ],
-          "volumeCm3": 17.9,
-          "estGramsPla": 11.5
+          "volumeCm3": 27.7,
+          "estGramsPla": 17.8
         },
         {
           "id": "plate_clamps",
@@ -71,17 +71,17 @@
           "qty": "1 tálca",
           "note": "Bal/jobb bilincs, középső fül, 2 csavar és 2 talp (250×250 mm asztalra)",
           "stl": "under-shelf-remote-holder/stl/plate_clamps.stl",
-          "stlBytes": 3732440,
+          "stlBytes": 3472096,
           "threemf": "under-shelf-remote-holder/3mf/plate_clamps.3mf",
-          "threemfBytes": 281675,
-          "triangles": 20786,
+          "threemfBytes": 264345,
+          "triangles": 19318,
           "size": [
-            216.6,
+            218.6,
             119.4,
-            35.7
+            36.7
           ],
-          "volumeCm3": 147.0,
-          "estGramsPla": 94.8
+          "volumeCm3": 158.0,
+          "estGramsPla": 101.9
         },
         {
           "id": "plate_bays",
@@ -90,17 +90,17 @@
           "qty": "1 tálca",
           "note": "TV, BOX, SOUND és ATV rekeszek együtt (250×250 mm asztalra)",
           "stl": "under-shelf-remote-holder/stl/plate_bays.stl",
-          "stlBytes": 1136520,
+          "stlBytes": 1147794,
           "threemf": "under-shelf-remote-holder/3mf/plate_bays.3mf",
-          "threemfBytes": 81219,
-          "triangles": 6564,
+          "threemfBytes": 81191,
+          "triangles": 6508,
           "size": [
-            238.1,
+            236.9,
             165.2,
             33.6
           ],
-          "volumeCm3": 260.4,
-          "estGramsPla": 167.9
+          "volumeCm3": 260.9,
+          "estGramsPla": 168.2
         },
         {
           "id": "clamp_left",
@@ -109,17 +109,17 @@
           "qty": "1×",
           "note": "Oldalra fektetett C-bilincs (4 mm felső szár, apa fecskefarok)",
           "stl": "under-shelf-remote-holder/stl/clamp_left.stl",
-          "stlBytes": 646312,
+          "stlBytes": 626310,
           "threemf": "under-shelf-remote-holder/3mf/clamp_left.3mf",
-          "threemfBytes": 51199,
-          "triangles": 3576,
+          "threemfBytes": 50336,
+          "triangles": 3460,
           "size": [
-            63.0,
+            64.0,
             88.0,
-            30.6
+            30.2
           ],
-          "volumeCm3": 54.1,
-          "estGramsPla": 34.9
+          "volumeCm3": 55.1,
+          "estGramsPla": 35.5
         },
         {
           "id": "clamp_right",
@@ -128,55 +128,55 @@
           "qty": "1×",
           "note": "Oldalra fektetett C-bilincs (4 mm felső szár, anya fecskefarok)",
           "stl": "under-shelf-remote-holder/stl/clamp_right.stl",
-          "stlBytes": 656266,
+          "stlBytes": 630098,
           "threemf": "under-shelf-remote-holder/3mf/clamp_right.3mf",
-          "threemfBytes": 52371,
-          "triangles": 3608,
+          "threemfBytes": 51110,
+          "triangles": 3456,
           "size": [
-            63.0,
+            64.0,
             88.0,
             28.0
           ],
-          "volumeCm3": 50.9,
-          "estGramsPla": 32.8
+          "volumeCm3": 53.9,
+          "estGramsPla": 34.8
         },
         {
           "id": "center_hook",
           "label": "Középső támasztófül",
           "category": "hardware",
           "qty": "1×",
-          "note": "10 mm vékony köztes C-kampó kétoldali fecskefarokkal",
+          "note": "12 mm vékony köztes C-kampó kétoldali függőleges fecskefarokkal",
           "stl": "under-shelf-remote-holder/stl/center_hook.stl",
-          "stlBytes": 108591,
+          "stlBytes": 104902,
           "threemf": "under-shelf-remote-holder/3mf/center_hook.3mf",
-          "threemfBytes": 9142,
-          "triangles": 676,
+          "threemfBytes": 8937,
+          "triangles": 652,
           "size": [
             68.6,
             88.0,
-            12.6
+            14.2
           ],
-          "volumeCm3": 28.1,
-          "estGramsPla": 18.1
+          "volumeCm3": 34.5,
+          "estGramsPla": 22.3
         },
         {
           "id": "clamp_screw",
-          "label": "Szorítócsavar (45° menet)",
+          "label": "Szorítócsavar (48° menet)",
           "category": "hardware",
           "qty": "2×",
-          "note": "Recézett lapos fej pénzérme horonnyal, 27–33 mm polchoz",
+          "note": "Recézett lapos fej 45°-os pénzérme horonnyal, 27–33 mm polchoz",
           "stl": "under-shelf-remote-holder/stl/clamp_screw.stl",
-          "stlBytes": 980835,
+          "stlBytes": 909783,
           "threemf": "under-shelf-remote-holder/3mf/clamp_screw.3mf",
-          "threemfBytes": 75527,
-          "triangles": 5276,
+          "threemfBytes": 72910,
+          "triangles": 4882,
           "size": [
             22.8,
             22.8,
-            35.7
+            36.7
           ],
-          "volumeCm3": 5.8,
-          "estGramsPla": 3.8
+          "volumeCm3": 6.0,
+          "estGramsPla": 3.9
         },
         {
           "id": "clamp_pad",
@@ -185,17 +185,17 @@
           "qty": "2×",
           "note": "Csavar gömbcsapjára pattintható, polcvédő tányér",
           "stl": "under-shelf-remote-holder/stl/clamp_pad.stl",
-          "stlBytes": 198546,
+          "stlBytes": 164187,
           "threemf": "under-shelf-remote-holder/3mf/clamp_pad.3mf",
-          "threemfBytes": 15309,
-          "triangles": 1188,
+          "threemfBytes": 13075,
+          "triangles": 996,
           "size": [
             22.0,
             22.0,
             5.0
           ],
-          "volumeCm3": 1.1,
-          "estGramsPla": 0.7
+          "volumeCm3": 1.2,
+          "estGramsPla": 0.8
         },
         {
           "id": "bay_tv",
@@ -204,16 +204,16 @@
           "qty": "1×",
           "note": "Belső: 43 × 26 × 146 mm · 1,5° dőlés · süllyesztett TV felirat",
           "stl": "under-shelf-remote-holder/stl/bay_tv.stl",
-          "stlBytes": 183458,
+          "stlBytes": 183245,
           "threemf": "under-shelf-remote-holder/3mf/bay_tv.3mf",
-          "threemfBytes": 13943,
-          "triangles": 1020,
+          "threemfBytes": 13856,
+          "triangles": 1012,
           "size": [
-            53.6,
+            53.0,
             149.2,
             33.6
           ],
-          "volumeCm3": 64.8,
+          "volumeCm3": 64.9,
           "estGramsPla": 41.8
         },
         {
@@ -223,12 +223,12 @@
           "qty": "1×",
           "note": "Belső: 52 × 26 × 162 mm · 1,5° dőlés · süllyesztett BOX felirat",
           "stl": "under-shelf-remote-holder/stl/bay_box.stl",
-          "stlBytes": 333124,
+          "stlBytes": 338428,
           "threemf": "under-shelf-remote-holder/3mf/bay_box.3mf",
-          "threemfBytes": 25972,
-          "triangles": 1940,
+          "threemfBytes": 25896,
+          "triangles": 1932,
           "size": [
-            62.6,
+            62.0,
             165.2,
             33.6
           ],
@@ -242,16 +242,16 @@
           "qty": "1×",
           "note": "Belső: 46 × 26 × 150 mm · 1,5° dőlés · süllyesztett SOUND felirat",
           "stl": "under-shelf-remote-holder/stl/bay_sound.stl",
-          "stlBytes": 464198,
+          "stlBytes": 474339,
           "threemf": "under-shelf-remote-holder/3mf/bay_sound.3mf",
-          "threemfBytes": 36034,
-          "triangles": 2744,
+          "threemfBytes": 36017,
+          "triangles": 2736,
           "size": [
-            56.6,
+            56.0,
             153.2,
             33.6
           ],
-          "volumeCm3": 67.7,
+          "volumeCm3": 67.8,
           "estGramsPla": 43.7
         },
         {
@@ -261,17 +261,17 @@
           "qty": "1×",
           "note": "Belső: 40 × 26 × 118 mm · 1,5° dőlés · süllyesztett ATV felirat",
           "stl": "under-shelf-remote-holder/stl/bay_atv.stl",
-          "stlBytes": 151473,
+          "stlBytes": 151177,
           "threemf": "under-shelf-remote-holder/3mf/bay_atv.3mf",
-          "threemfBytes": 11983,
-          "triangles": 860,
+          "threemfBytes": 11989,
+          "triangles": 852,
           "size": [
-            50.6,
+            50.0,
             121.2,
             33.6
           ],
-          "volumeCm3": 52.8,
-          "estGramsPla": 34.0
+          "volumeCm3": 53.1,
+          "estGramsPla": 34.2
         }
       ]
     }
