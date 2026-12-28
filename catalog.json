@@ -1,0 +1,279 @@
+{
+  "repo": "petjahn/3dprinting",
+  "repoUrl": "https://github.com/petjahn/3dprinting",
+  "generatedAt": "2026-12-28T16:51:10Z",
+  "projects": [
+    {
+      "id": "under-shelf-remote-holder",
+      "title": "Polc alá csíptethető 4-es távirányító tartó",
+      "subtitle": "Moduláris, fecskefarkas rendszer 30 mm-es nyitott faliszekrény-polchoz",
+      "material": "PLA / PLA+",
+      "nozzle": "0.4 mm",
+      "layerHeight": "0.20 mm",
+      "supports": "Nem szükséges",
+      "tags": [
+        "30 mm polc",
+        "PLA / PLA+",
+        "Támaszmentes",
+        "Moduláris",
+        "OpenSCAD"
+      ],
+      "defaultPart": "plate_bays",
+      "readme": "under-shelf-remote-holder/README.md",
+      "scad": "under-shelf-remote-holder/remote_holder.scad",
+      "thumbnail": "under-shelf-remote-holder/previews/assembly_front.png",
+      "previews": [
+        {
+          "path": "under-shelf-remote-holder/previews/assembly_front.png",
+          "caption": "Teljes összeszerelt elölnézet a 30 mm-es polccal és a 4 feliratozott rekesszel"
+        },
+        {
+          "path": "under-shelf-remote-holder/previews/assembly_bottom_remotes.png",
+          "caption": "Alulnézet behelyezett távirányítókkal, áttört aljjal és szorítócsavarokkal"
+        },
+        {
+          "path": "under-shelf-remote-holder/previews/plate_clamps.png",
+          "caption": "1. nyomtatótálca — bilincsek, középső támasztófül, 2 csavar és 2 védőtalp"
+        },
+        {
+          "path": "under-shelf-remote-holder/previews/plate_bays.png",
+          "caption": "2. nyomtatótálca — mind a 4 távirányító-rekesz fekve, támaszmentesen"
+        },
+        {
+          "path": "under-shelf-remote-holder/previews/test_fit.png",
+          "caption": "Tolerancia-teszt darab — ~15-20 perces próbanyomtatás az illesztéshez"
+        }
+      ],
+      "parts": [
+        {
+          "id": "test_fit",
+          "label": "Tolerancia teszt darab",
+          "category": "test",
+          "qty": "1× (ajánlott elsőre)",
+          "note": "Fecskefarok + vízszintes menet + rövid csavar + védőtalp (~15-20 perc)",
+          "stl": "under-shelf-remote-holder/stl/test_fit.stl",
+          "stlBytes": 1388957,
+          "threemf": "under-shelf-remote-holder/3mf/test_fit.3mf",
+          "threemfBytes": 108468,
+          "triangles": 7672,
+          "size": [
+            99.0,
+            26.0,
+            28.0
+          ],
+          "volumeCm3": 17.9,
+          "estGramsPla": 11.5
+        },
+        {
+          "id": "plate_clamps",
+          "label": "1. tálca — Összes rögzítőelem",
+          "category": "plate",
+          "qty": "1 tálca",
+          "note": "Bal/jobb bilincs, középső fül, 2 csavar és 2 talp (250×250 mm asztalra)",
+          "stl": "under-shelf-remote-holder/stl/plate_clamps.stl",
+          "stlBytes": 3732440,
+          "threemf": "under-shelf-remote-holder/3mf/plate_clamps.3mf",
+          "threemfBytes": 281675,
+          "triangles": 20786,
+          "size": [
+            216.6,
+            119.4,
+            35.7
+          ],
+          "volumeCm3": 147.0,
+          "estGramsPla": 94.8
+        },
+        {
+          "id": "plate_bays",
+          "label": "2. tálca — Mind a 4 rekesz",
+          "category": "plate",
+          "qty": "1 tálca",
+          "note": "TV, BOX, SOUND és ATV rekeszek együtt (250×250 mm asztalra)",
+          "stl": "under-shelf-remote-holder/stl/plate_bays.stl",
+          "stlBytes": 1136520,
+          "threemf": "under-shelf-remote-holder/3mf/plate_bays.3mf",
+          "threemfBytes": 81219,
+          "triangles": 6564,
+          "size": [
+            238.1,
+            165.2,
+            33.6
+          ],
+          "volumeCm3": 260.4,
+          "estGramsPla": 167.9
+        },
+        {
+          "id": "clamp_left",
+          "label": "Bal szorítóbilincs",
+          "category": "hardware",
+          "qty": "1×",
+          "note": "Oldalra fektetett C-bilincs (4 mm felső szár, apa fecskefarok)",
+          "stl": "under-shelf-remote-holder/stl/clamp_left.stl",
+          "stlBytes": 646312,
+          "threemf": "under-shelf-remote-holder/3mf/clamp_left.3mf",
+          "threemfBytes": 51199,
+          "triangles": 3576,
+          "size": [
+            63.0,
+            88.0,
+            30.6
+          ],
+          "volumeCm3": 54.1,
+          "estGramsPla": 34.9
+        },
+        {
+          "id": "clamp_right",
+          "label": "Jobb szorítóbilincs",
+          "category": "hardware",
+          "qty": "1×",
+          "note": "Oldalra fektetett C-bilincs (4 mm felső szár, anya fecskefarok)",
+          "stl": "under-shelf-remote-holder/stl/clamp_right.stl",
+          "stlBytes": 656266,
+          "threemf": "under-shelf-remote-holder/3mf/clamp_right.3mf",
+          "threemfBytes": 52371,
+          "triangles": 3608,
+          "size": [
+            63.0,
+            88.0,
+            28.0
+          ],
+          "volumeCm3": 50.9,
+          "estGramsPla": 32.8
+        },
+        {
+          "id": "center_hook",
+          "label": "Középső támasztófül",
+          "category": "hardware",
+          "qty": "1×",
+          "note": "10 mm vékony köztes C-kampó kétoldali fecskefarokkal",
+          "stl": "under-shelf-remote-holder/stl/center_hook.stl",
+          "stlBytes": 108591,
+          "threemf": "under-shelf-remote-holder/3mf/center_hook.3mf",
+          "threemfBytes": 9142,
+          "triangles": 676,
+          "size": [
+            68.6,
+            88.0,
+            12.6
+          ],
+          "volumeCm3": 28.1,
+          "estGramsPla": 18.1
+        },
+        {
+          "id": "clamp_screw",
+          "label": "Szorítócsavar (45° menet)",
+          "category": "hardware",
+          "qty": "2×",
+          "note": "Recézett lapos fej pénzérme horonnyal, 27–33 mm polchoz",
+          "stl": "under-shelf-remote-holder/stl/clamp_screw.stl",
+          "stlBytes": 980835,
+          "threemf": "under-shelf-remote-holder/3mf/clamp_screw.3mf",
+          "threemfBytes": 75527,
+          "triangles": 5276,
+          "size": [
+            22.8,
+            22.8,
+            35.7
+          ],
+          "volumeCm3": 5.8,
+          "estGramsPla": 3.8
+        },
+        {
+          "id": "clamp_pad",
+          "label": "Elforduló védőtalp",
+          "category": "hardware",
+          "qty": "2×",
+          "note": "Csavar gömbcsapjára pattintható, polcvédő tányér",
+          "stl": "under-shelf-remote-holder/stl/clamp_pad.stl",
+          "stlBytes": 198546,
+          "threemf": "under-shelf-remote-holder/3mf/clamp_pad.3mf",
+          "threemfBytes": 15309,
+          "triangles": 1188,
+          "size": [
+            22.0,
+            22.0,
+            5.0
+          ],
+          "volumeCm3": 1.1,
+          "estGramsPla": 0.7
+        },
+        {
+          "id": "bay_tv",
+          "label": "TV rekesz (Samsung UE70AU8002)",
+          "category": "bay",
+          "qty": "1×",
+          "note": "Belső: 43 × 26 × 146 mm · 1,5° dőlés · süllyesztett TV felirat",
+          "stl": "under-shelf-remote-holder/stl/bay_tv.stl",
+          "stlBytes": 183458,
+          "threemf": "under-shelf-remote-holder/3mf/bay_tv.3mf",
+          "threemfBytes": 13943,
+          "triangles": 1020,
+          "size": [
+            53.6,
+            149.2,
+            33.6
+          ],
+          "volumeCm3": 64.8,
+          "estGramsPla": 41.8
+        },
+        {
+          "id": "bay_box",
+          "label": "BOX rekesz (One / Vodafone STB)",
+          "category": "bay",
+          "qty": "1×",
+          "note": "Belső: 52 × 26 × 162 mm · 1,5° dőlés · süllyesztett BOX felirat",
+          "stl": "under-shelf-remote-holder/stl/bay_box.stl",
+          "stlBytes": 333124,
+          "threemf": "under-shelf-remote-holder/3mf/bay_box.3mf",
+          "threemfBytes": 25972,
+          "triangles": 1940,
+          "size": [
+            62.6,
+            165.2,
+            33.6
+          ],
+          "volumeCm3": 75.1,
+          "estGramsPla": 48.4
+        },
+        {
+          "id": "bay_sound",
+          "label": "SOUND rekesz (Samsung Soundbar)",
+          "category": "bay",
+          "qty": "1×",
+          "note": "Belső: 46 × 26 × 150 mm · 1,5° dőlés · süllyesztett SOUND felirat",
+          "stl": "under-shelf-remote-holder/stl/bay_sound.stl",
+          "stlBytes": 464198,
+          "threemf": "under-shelf-remote-holder/3mf/bay_sound.3mf",
+          "threemfBytes": 36034,
+          "triangles": 2744,
+          "size": [
+            56.6,
+            153.2,
+            33.6
+          ],
+          "volumeCm3": 67.7,
+          "estGramsPla": 43.7
+        },
+        {
+          "id": "bay_atv",
+          "label": "ATV rekesz (Apple TV Siri Remote)",
+          "category": "bay",
+          "qty": "1×",
+          "note": "Belső: 40 × 26 × 118 mm · 1,5° dőlés · süllyesztett ATV felirat",
+          "stl": "under-shelf-remote-holder/stl/bay_atv.stl",
+          "stlBytes": 151473,
+          "threemf": "under-shelf-remote-holder/3mf/bay_atv.3mf",
+          "threemfBytes": 11983,
+          "triangles": 860,
+          "size": [
+            50.6,
+            121.2,
+            33.6
+          ],
+          "volumeCm3": 52.8,
+          "estGramsPla": 34.0
+        }
+      ]
+    }
+  ]
+}

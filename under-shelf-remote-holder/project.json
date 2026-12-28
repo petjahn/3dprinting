@@ -1,0 +1,106 @@
+{
+  "title": "Polc alá csíptethető 4-es távirányító tartó",
+  "subtitle": "Moduláris, fecskefarkas rendszer 30 mm-es nyitott faliszekrény-polchoz",
+  "material": "PLA / PLA+",
+  "nozzle": "0.4 mm",
+  "layerHeight": "0.20 mm",
+  "supports": "Nem szükséges",
+  "tags": ["30 mm polc", "PLA / PLA+", "Támaszmentes", "Moduláris", "OpenSCAD"],
+  "defaultPart": "plate_bays",
+  "previews": [
+    {
+      "file": "previews/assembly_front.png",
+      "caption": "Teljes összeszerelt elölnézet a 30 mm-es polccal és a 4 feliratozott rekesszel"
+    },
+    {
+      "file": "previews/assembly_bottom_remotes.png",
+      "caption": "Alulnézet behelyezett távirányítókkal, áttört aljjal és szorítócsavarokkal"
+    },
+    {
+      "file": "previews/plate_clamps.png",
+      "caption": "1. nyomtatótálca — bilincsek, középső támasztófül, 2 csavar és 2 védőtalp"
+    },
+    {
+      "file": "previews/plate_bays.png",
+      "caption": "2. nyomtatótálca — mind a 4 távirányító-rekesz fekve, támaszmentesen"
+    },
+    {
+      "file": "previews/test_fit.png",
+      "caption": "Tolerancia-teszt darab — ~15-20 perces próbanyomtatás az illesztéshez"
+    }
+  ],
+  "parts": {
+    "test_fit": {
+      "label": "Tolerancia teszt darab",
+      "category": "test",
+      "qty": "1× (ajánlott elsőre)",
+      "note": "Fecskefarok + vízszintes menet + rövid csavar + védőtalp (~15-20 perc)"
+    },
+    "plate_clamps": {
+      "label": "1. tálca — Összes rögzítőelem",
+      "category": "plate",
+      "qty": "1 tálca",
+      "note": "Bal/jobb bilincs, középső fül, 2 csavar és 2 talp (250×250 mm asztalra)"
+    },
+    "plate_bays": {
+      "label": "2. tálca — Mind a 4 rekesz",
+      "category": "plate",
+      "qty": "1 tálca",
+      "note": "TV, BOX, SOUND és ATV rekeszek együtt (250×250 mm asztalra)"
+    },
+    "clamp_left": {
+      "label": "Bal szorítóbilincs",
+      "category": "hardware",
+      "qty": "1×",
+      "note": "Oldalra fektetett C-bilincs (4 mm felső szár, apa fecskefarok)"
+    },
+    "clamp_right": {
+      "label": "Jobb szorítóbilincs",
+      "category": "hardware",
+      "qty": "1×",
+      "note": "Oldalra fektetett C-bilincs (4 mm felső szár, anya fecskefarok)"
+    },
+    "center_hook": {
+      "label": "Középső támasztófül",
+      "category": "hardware",
+      "qty": "1×",
+      "note": "10 mm vékony köztes C-kampó kétoldali fecskefarokkal"
+    },
+    "clamp_screw": {
+      "label": "Szorítócsavar (45° menet)",
+      "category": "hardware",
+      "qty": "2×",
+      "note": "Recézett lapos fej pénzérme horonnyal, 27–33 mm polchoz"
+    },
+    "clamp_pad": {
+      "label": "Elforduló védőtalp",
+      "category": "hardware",
+      "qty": "2×",
+      "note": "Csavar gömbcsapjára pattintható, polcvédő tányér"
+    },
+    "bay_tv": {
+      "label": "TV rekesz (Samsung UE70AU8002)",
+      "category": "bay",
+      "qty": "1×",
+      "note": "Belső: 43 × 26 × 146 mm · 1,5° dőlés · süllyesztett TV felirat"
+    },
+    "bay_box": {
+      "label": "BOX rekesz (One / Vodafone STB)",
+      "category": "bay",
+      "qty": "1×",
+      "note": "Belső: 52 × 26 × 162 mm · 1,5° dőlés · süllyesztett BOX felirat"
+    },
+    "bay_sound": {
+      "label": "SOUND rekesz (Samsung Soundbar)",
+      "category": "bay",
+      "qty": "1×",
+      "note": "Belső: 46 × 26 × 150 mm · 1,5° dőlés · süllyesztett SOUND felirat"
+    },
+    "bay_atv": {
+      "label": "ATV rekesz (Apple TV Siri Remote)",
+      "category": "bay",
+      "qty": "1×",
+      "note": "Belső: 40 × 26 × 118 mm · 1,5° dőlés · süllyesztett ATV felirat"
+    }
+  }
+}
