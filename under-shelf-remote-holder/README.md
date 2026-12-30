@@ -57,7 +57,7 @@ Minden alkatrész elérhető kész **STL** (`stl/`) és **3MF** (`3mf/`) formát
 
 1. **Kezdd a `test_fit` próbanyomtatással!**
    - Ellenőrizd, hogy az apa függőleges fecskefarok kézzel, határozottan becsúszik-e az anya horonyba, és a rövid csavar simán betekerhető-e a vízszintes menetbe.
-   - Ha túl szoros vagy túl laza a nyomtatódon, állítsd a `dovetail_clear` (alap: `0.22 mm`) vagy `thread_clear` (alap: `0.35 mm`) értéket a `remote_holder.scad` tetején.
+   - Ha túl szoros vagy túl laza a nyomtatódon, állítsd a `dovetail_clear` (alap: `0.30 mm`) vagy `thread_clear` (alap: `0.35 mm`) értéket a `remote_holder.scad` tetején.
 2. **Szeletelő beállítások:**
    - **Anyag:** PLA / PLA+
    - **Fúvóka:** 0,4 mm

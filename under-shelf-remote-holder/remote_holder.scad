@@ -81,8 +81,8 @@ atv_inner_d = 118.0;
 atv_label   = "ATV";
 
 /* [Toleranciák (0.4 mm fúvóka, PLA) / Print Tolerances] */
-// Fecskefarok oldalsó illesztési hézag [mm] (0.20 szoros, 0.25 lazább)
-dovetail_clear = 0.22; // [0.12:0.02:0.35]
+// Fecskefarok oldalsó illesztési hézag [mm] (0.25 szoros, 0.30 kényelmes kézi, 0.35 laza)
+dovetail_clear = 0.30; // [0.15:0.02:0.45]
 
 // Szorítócsavar menet sugárirányú hézag [mm]
 thread_clear = 0.35; // [0.20:0.05:0.55]
@@ -166,8 +166,9 @@ module stadium_2d(w, l) {
 // ----------------------------------------------------------------------------
 // FÜGGŐLEGES (Z-tengelyű) fecskefarok profil (X-Y síkban 2D-ben, Z-ben extrudálva)
 // 100% támaszmentes mind fekve (rekeszek), mind oldalra fektetve (bilincsek)!
+// tip_clip > 0: az apa külső éles 60°-os sarkainak finom letörése (ne szoruljon be a fúvóka-ívbe!)
 // ----------------------------------------------------------------------------
-module v_dovetail_2d(depth, neck, head, embed = 0.4, roof_peak = false) {
+module v_dovetail_2d(depth, neck, head, embed = 0.4, roof_peak = false, tip_clip = 0.0) {
     if (roof_peak) {
         // Teljes 45°-os csúcsos tető (hídmentes oldalra fektetett center_hook nyomtatáshoz!)
         roof_h = head / 2;
@@ -177,6 +178,16 @@ module v_dovetail_2d(depth, neck, head, embed = 0.4, roof_peak = false) {
             [depth + roof_h,  0],
             [depth,           head / 2],
             [-embed,          neck / 2]
+        ]);
+    } else if (tip_clip > 0) {
+        dy_clip = tip_clip / tan(dt_angle);
+        polygon([
+            [-embed,            -neck / 2],
+            [depth - tip_clip,  -(head / 2 - dy_clip)],
+            [depth,             -(head / 2 - dy_clip - tip_clip)],
+            [depth,              (head / 2 - dy_clip - tip_clip)],
+            [depth - tip_clip,   (head / 2 - dy_clip)],
+            [-embed,             neck / 2]
         ]);
     } else {
         polygon([
@@ -194,7 +205,7 @@ module v_dovetail_male_one() {
     intersection() {
         translate([0, 0, dt_z_bot_start])
         linear_extrude(height = dt_z_top_end - dt_z_bot_start, convexity = 4)
-        v_dovetail_2d(dt_depth, dt_neck, dt_head, embed = 0.5, roof_peak = false);
+        v_dovetail_2d(dt_depth, dt_neck, dt_head, embed = 0.5, roof_peak = false, tip_clip = 0.25);
 
         // X-Z profilú 45°-os alsó-felső rámpa (X=0 -> Z=[dt_z_bot_start..dt_z_top_end],
         // X=dt_depth -> Z=[dt_z_bot_full..dt_z_top_full])
@@ -227,41 +238,57 @@ module v_dovetail_male_pair() {
 module v_dovetail_female_one(open_end = "bottom", print_bed_roof = false) {
     c = dovetail_clear;
     y_off = c / sin(dt_angle);
-    depth_c = dt_depth + c + 0.18; // 2.60 mm
-    neck_c  = dt_neck + 2 * y_off; // 6.91 mm
-    head_c  = dt_head + 2 * y_off; // 9.45 mm
-    z_clear = 0.25;
+    depth_c = dt_depth + c + 0.18;
+    neck_c  = dt_neck + 2 * y_off;
+    head_c  = dt_head + 2 * y_off;
+    z_clear = 0.28;
 
     z_min = (open_end == "bottom") ? (-bay_outer_h - 2.0) : (dt_z_bot_start - z_clear);
     z_max = (open_end == "top")    ? 2.0                  : (dt_z_top_end + z_clear);
 
-    // Zárt vég 45°-os síkkal vágva (0 híd, 0 lebegő rész, pontos 45°-os felfekvés!)
-    intersection() {
-        translate([0, 0, z_min])
-        linear_extrude(height = z_max - z_min, convexity = 4)
-        v_dovetail_2d(depth_c, neck_c, head_c, embed = 0.6, roof_peak = print_bed_roof);
+    union() {
+        // Fő horony: zárt vég 45°-os síkkal vágva (0 híd, 0 lebegő rész, pontos 45°-os felfekvés!)
+        intersection() {
+            translate([0, 0, z_min])
+            linear_extrude(height = z_max - z_min, convexity = 4)
+            v_dovetail_2d(depth_c, neck_c, head_c, embed = 0.6, roof_peak = print_bed_roof);
 
-        rotate([90, 0, 0])
-        translate([0, 0, -(head_c + 4) / 2])
-        linear_extrude(height = head_c + 4)
+            rotate([90, 0, 0])
+            translate([0, 0, -(head_c + 4) / 2])
+            linear_extrude(height = head_c + 4)
+            if (open_end == "bottom") {
+                // Felül zárt 45°-os tető: X=0-nál z_max, +X felé 45°-kal lejt!
+                polygon([
+                    [-1.0, z_min - 1.0],
+                    [depth_c + head_c + 2, z_min - 1.0],
+                    [depth_c + head_c + 2, z_max - (depth_c + head_c + 2)],
+                    [0.0,  z_max],
+                    [-1.0, z_max + 1.0]
+                ]);
+            } else {
+                // Alul zárt 45°-os talp: X=0-nál z_min, +X felé 45°-kal emelkedik!
+                polygon([
+                    [-1.0, z_min - 1.0],
+                    [0.0,  z_min],
+                    [depth_c + head_c + 2, z_min + (depth_c + head_c + 2)],
+                    [depth_c + head_c + 2, z_max + 1.0],
+                    [-1.0, z_max + 1.0]
+                ]);
+            }
+        }
+
+        // 0.6 mm-es 45°-os bevezető tölcsér az alsó nyílásnál (első réteg / elephant's foot ellen!)
         if (open_end == "bottom") {
-            // Felül zárt 45°-os tető: X=0-nál z_max, +X felé 45°-kal lejt!
-            polygon([
-                [-1.0, z_min - 1.0],
-                [depth_c + head_c + 2, z_min - 1.0],
-                [depth_c + head_c + 2, z_max - (depth_c + head_c + 2)],
-                [0.0,  z_max],
-                [-1.0, z_max + 1.0]
-            ]);
-        } else {
-            // Alul zárt 45°-os talp: X=0-nál z_min, +X felé 45°-kal emelkedik!
-            polygon([
-                [-1.0, z_min - 1.0],
-                [0.0,  z_min],
-                [depth_c + head_c + 2, z_min + (depth_c + head_c + 2)],
-                [depth_c + head_c + 2, z_max + 1.0],
-                [-1.0, z_max + 1.0]
-            ]);
+            cham = 0.6;
+            hull() {
+                translate([0, 0, -bay_outer_h - 0.1])
+                linear_extrude(height = 0.12)
+                v_dovetail_2d(depth_c + cham, neck_c + 2 * cham, head_c + 2 * cham, embed = 0.6);
+
+                translate([0, 0, -bay_outer_h + cham])
+                linear_extrude(height = 0.05)
+                v_dovetail_2d(depth_c, neck_c, head_c, embed = 0.6);
+            }
         }
     }
 }
